@@ -5,7 +5,7 @@ export const Main = () => {
   return (
     <StyledMainWrapper>
       <StyledMainInnerWrapper>
-        <p>News for 15.06.2023</p>
+        <StyledDateNewsTitle>News for 15.06.2023</StyledDateNewsTitle>
         <CardsContainer>
           <Card />
         </CardsContainer>
@@ -35,4 +35,8 @@ const CardsContainer = styled.div`
   flex-direction: column;
   align-items: center;
   gap: 16px;
+`;
+const StyledDateNewsTitle = styled.p`
+  font-size: 18px;
+  font-weight: bold;
 `;

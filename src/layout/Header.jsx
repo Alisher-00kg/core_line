@@ -2,10 +2,10 @@ import { IconButton } from "@mui/material";
 import { Icons } from "../assets";
 import styled from "styled-components";
 
-export const Header = () => {
+export const Header = ({ onOpen }) => {
   return (
     <StyledHeader>
-      <IconButton>
+      <IconButton onClick={onOpen}>
         <Icons.BurgerMenu />
       </IconButton>
       <StyledHeading>BESIDER</StyledHeading>
