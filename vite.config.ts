@@ -10,7 +10,7 @@ export default defineConfig({
         target: "https://api.nytimes.com",
         changeOrigin: true,
         secure: true,
-        rewrite: (path) => path.replace(/^\/api/, ""),
+        rewrite: (path: string) => path.replace(/^\/api/, ""),
       },
     },
   },

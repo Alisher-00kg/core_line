@@ -1,8 +1,24 @@
 import styled, { keyframes } from "styled-components";
-import { Icons } from "../assets";
 import { IconButton } from "@mui/material";
+import React from "react";
+import { Icons } from "../assets";
 
-export const Sidebar = ({ open, onClose }) => {
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
+  const categories = [
+    "SCIENCE",
+    "GENERAL",
+    "ENTERTAINMENT",
+    "TECHNOLOGY",
+    "BUSINESS",
+    "HEALTH",
+    "SPORTS",
+  ];
+
   return (
     <>
       {open && <Overlay onClick={onClose} />}
@@ -14,15 +30,7 @@ export const Sidebar = ({ open, onClose }) => {
         </IconWrapper>
 
         <StyledUlBlock>
-          {[
-            "SCIENCE",
-            "GENERAL",
-            "ENTERTAINMENT",
-            "TECHNOLOGY",
-            "BUSINESS",
-            "HEALTH",
-            "SPORTS",
-          ].map((item) => (
+          {categories.map((item) => (
             <ListStyled key={item}>{item}</ListStyled>
           ))}
         </StyledUlBlock>
@@ -44,7 +52,7 @@ const Overlay = styled.div`
   animation: ${fadeIn} 0.3s ease;
 `;
 
-const StyledSidebar = styled.aside`
+const StyledSidebar = styled.aside<{ open: boolean }>`
   position: fixed;
   top: 0;
   left: 0;
@@ -82,4 +90,21 @@ const ListStyled = styled.li`
   font-size: 22px;
   font-weight: bold;
   letter-spacing: 4px;
+  cursor: pointer;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1.5px;
+    background-color: #000;
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
 `;

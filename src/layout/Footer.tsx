@@ -1,7 +1,8 @@
 import styled from "styled-components";
+import React from "react";
 import { Icons } from "../assets";
 
-export const Footer = () => {
+export const Footer: React.FC = () => {
   return (
     <StyledFooter>
       <StyledSection>
@@ -17,6 +18,7 @@ export const Footer = () => {
     </StyledFooter>
   );
 };
+
 const StyledFooter = styled.footer`
   width: 100%;
   display: flex;
@@ -26,6 +28,7 @@ const StyledFooter = styled.footer`
   margin-top: 9px;
   font-size: 12px;
 `;
+
 const CenterBlock = styled.div`
   width: 100%;
   display: flex;
@@ -33,6 +36,7 @@ const CenterBlock = styled.div`
   align-items: center;
   gap: 8.29px;
 `;
+
 const StyledSection = styled.section`
   width: fit-content;
   display: flex;

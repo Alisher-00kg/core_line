@@ -1,32 +1,51 @@
 import styled from "styled-components";
+import { Article } from "../../../types/news";
 import { MainCardImage } from "../../../assets";
 
-export const Card = () => {
+interface CardProps {
+  article: Article;
+  isLast: boolean;
+}
+interface StyledCardProps {
+  $isLast?: boolean;
+}
+
+export const Card: React.FC<CardProps> = ({ article, isLast }) => {
   return (
-    <StyledCard>
-      <CardTitle>CNN</CardTitle>
+    <StyledCard
+      $isLast={isLast}
+      onClick={() => window.open(article.web_url, "_blank")}
+    >
+      <CardTitle>{article.source}</CardTitle>
       <InnerWrapper>
-        <CardImage src={MainCardImage} alt="" />
+        {article.multimedia?.[0] ? (
+          <CardImage
+            src={`https://www.nytimes.com/${article.multimedia[0].url}`}
+            alt=""
+          />
+        ) : (
+          <CardImage src={MainCardImage} alt="No image" />
+        )}
         <StyledDescription>
-          <InnerText>
-            Why TikTok is taking months to delete personal US user data from
-            servers outside its Project Texas firewalls, even as its political
-            standing sours
-          </InnerText>
-          <StyledDate>Feb 26, 2023, 16.32 PM</StyledDate>
+          <InnerText>{article.abstract}</InnerText>
+          <StyledDate>{new Date(article.pub_date).toLocaleString()}</StyledDate>
         </StyledDescription>
       </InnerWrapper>
     </StyledCard>
   );
 };
 
-const StyledCard = styled.div`
+const StyledCard = styled.div<StyledCardProps>`
   width: 320px;
   height: 176px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  &:hover {
+    cursor: pointer;
+  }
+  border-bottom: ${({ $isLast }) => ($isLast ? "none" : "1px solid  #d9d9d9")};
 `;
 
 const CardTitle = styled.p`
@@ -42,6 +61,7 @@ const CardImage = styled.img`
   height: 74px;
   object-fit: cover;
 `;
+
 const InnerWrapper = styled.div`
   width: 100%;
   height: 110px;
@@ -49,6 +69,7 @@ const InnerWrapper = styled.div`
   align-items: start;
   gap: 12px;
 `;
+
 const InnerText = styled.p`
   line-height: 22px;
   display: -webkit-box;
@@ -57,10 +78,12 @@ const InnerText = styled.p`
   overflow: hidden;
   text-overflow: ellipsis;
 `;
+
 const StyledDate = styled.span`
   color: #6d787a;
   font-size: 14px;
 `;
+
 const StyledDescription = styled.div`
   display: flex;
   flex-direction: column;
