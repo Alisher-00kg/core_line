@@ -1,8 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
-import { axiosInstance } from "../../api/axiosInstance";
+import axios from "axios";
 import { Article } from "../../types/news";
-
-const API_KEY = import.meta.env.VITE_API_KEY;
 
 export const getNews = createAsyncThunk<
   Article[],
@@ -10,8 +8,8 @@ export const getNews = createAsyncThunk<
   { rejectValue: string }
 >("news/getNews", async ({ year, month }, { rejectWithValue }) => {
   try {
-    const { data } = await axiosInstance.get(
-      `/${year}/${month}.json?api-key=${API_KEY}`
+    const { data } = await axios.get(
+      `/api/archive?year=${year}&month=${month}`
     );
     return data.response.docs as Article[];
   } catch (error: any) {
